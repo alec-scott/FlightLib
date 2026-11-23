@@ -5,7 +5,7 @@
   "message.flightlib.control.off": "off",
   "overlay.flightlib.control.toggle_hover": "Hover",
   "overlay.flightlib.control.toggle_active": "Active",
-  "key.categories.movement.jetpack": "Jetpack",
+  "key.category.flightlib.jetpack": "Jetpack",
   "key.jetpack.toggle_hover.description": "Toggle Hover Mode",
   "key.jetpack.toggle_active.description": "Toggle Jetpack Engine",
   "key.jetpack.activate_elytra.description": "Active Elytra",

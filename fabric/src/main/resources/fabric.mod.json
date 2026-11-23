@@ -26,11 +26,11 @@
     "${mod_id}.fabric.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.16",
+    "fabricloader": ">=0.18",
     "fabric-api": "*",
-    "minecraft": ">=1.21.1",
-    "fabric-language-kotlin": "*",
-    "java": ">=21"
+    "minecraft": "~26.1.2",
+    "fabric-language-kotlin": ">=1.14.0",
+    "java": ">=25"
   },
   "accessWidener": "${mod_id}.accesswidener"
 }

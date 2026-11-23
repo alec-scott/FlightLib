@@ -10,7 +10,7 @@ import com.possible_triangle.flightlib.init.CommonClass
 import com.possible_triangle.flightlib.mixins.ServerGamePacketListenerImplAccessor
 import com.possible_triangle.flightlib.platform.Services
 import net.minecraft.core.particles.ParticleTypes
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
@@ -32,7 +32,7 @@ object JetpackLogic {
             FlightKey.RIGHT to Vec3(-1.0, 0.0, 0.0),
         )
 
-    private val ATTRIBUTE_ID = ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "boost")
+    private val ATTRIBUTE_ID = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "boost")
 
     private val LivingEntity.SWIM_SPEED_ATTRIBUTE
         get() =
@@ -205,7 +205,7 @@ object JetpackLogic {
         entity.setDeltaMovement(motion.x, motionY, motion.z)
 
         if (entity is ServerPlayer) {
-            entity.fallDistance = 0F
+            entity.fallDistance = 0.0
             (entity.connection as ServerGamePacketListenerImplAccessor).setAboveGroundTickCount(0)
         }
     }

@@ -40,10 +40,10 @@ object ControlSender {
             send(KeyPressedEvent(it, it.binding.get().isDown))
         }
 
-        send(KeyPressedEvent(FlightKey.UP, player.input.jumping))
-        send(KeyPressedEvent(FlightKey.LEFT, player.input.left))
-        send(KeyPressedEvent(FlightKey.RIGHT, player.input.right))
-        send(KeyPressedEvent(FlightKey.FORWARD, player.input.forwardImpulse > 0))
-        send(KeyPressedEvent(FlightKey.BACKWARD, player.input.forwardImpulse < 0))
+        send(KeyPressedEvent(FlightKey.UP, player.input.keyPresses.jump()))
+        send(KeyPressedEvent(FlightKey.LEFT, player.input.keyPresses.left()))
+        send(KeyPressedEvent(FlightKey.RIGHT, player.input.keyPresses.right()))
+        send(KeyPressedEvent(FlightKey.FORWARD, player.input.keyPresses.forward()))
+        send(KeyPressedEvent(FlightKey.BACKWARD, player.input.keyPresses.backward()))
     }
 }

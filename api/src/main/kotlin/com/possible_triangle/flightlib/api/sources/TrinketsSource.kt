@@ -11,6 +11,6 @@ class TrinketsSource(
 ) : ISource {
     override fun isDisabled(context: IJetpack.Context): Boolean {
         val entity = context.entity
-        return entity is Player && entity.cooldowns.isOnCooldown(stack.item)
+        return entity is Player && entity.cooldowns.isOnCooldown(stack)
     }
 }

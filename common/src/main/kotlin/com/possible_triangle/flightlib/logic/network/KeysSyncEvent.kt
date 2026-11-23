@@ -6,7 +6,7 @@ import com.possible_triangle.flightlib.logic.ISettingsStorage
 import com.possible_triangle.flightlib.logic.JetpackSettings
 import com.possible_triangle.flightlib.platform.Services
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.player.Player
 
 class KeysSyncEvent(
@@ -17,7 +17,7 @@ class KeysSyncEvent(
     companion object {
         private val TYPE =
             CustomPacketPayload.TypeAndCodec(
-                CustomPacketPayload.Type(ResourceLocation.fromNamespaceAndPath(MOD_ID, "keys_sync")),
+                CustomPacketPayload.Type(Identifier.fromNamespaceAndPath(MOD_ID, "keys_sync")),
                 ISettingsStorage.KEYS_STREAM_CODEC.map(::KeysSyncEvent, KeysSyncEvent::settings),
             )
 

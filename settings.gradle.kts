@@ -1,18 +1,15 @@
 pluginManagement {
     repositories {
+        maven("https://maven.fabricmc.net/")
+        mavenCentral()
         gradlePluginPortal()
-        mavenLocal()
     }
 }
 
 plugins {
-    id("com.possible-triangle.helper") version ("1.4")
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-include(
-    "api",
-    "common",
-    "neoforge-api",
-    "neoforge",
-    "fabric",
-)
+rootProject.name = "flightlib"
+// 26.1.2 Fabric port: the upstream multi-loader subprojects (api, common, fabric, neoforge*) are compiled
+// as one Fabric mod by the root build. See PORTING-26.1.md.

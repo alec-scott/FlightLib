@@ -9,7 +9,6 @@ import java.util.Optional;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.player.LocalPlayer;
-import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -56,7 +55,8 @@ public class LocalPlayerMixin {
 
     @ModifyExpressionValue(
             method = "aiStep()V",
-            at = @At(value = "FIELD", ordinal = 2, target = "Lnet/minecraft/client/player/Input;jumping:Z", opcode = Opcodes.GETFIELD)
+            // 26.1: Input is now a record read through ClientInput.keyPresses; the elytra start check is the 3rd jump() call
+            at = @At(value = "INVOKE", ordinal = 2, target = "Lnet/minecraft/world/entity/player/Input;jump()Z")
     )
     public boolean overwriteElytraActivation(boolean original, @Share("elytraActivated") LocalBooleanRef activated) {
         if (flightlib$binding().isPresent()) return activated.get();

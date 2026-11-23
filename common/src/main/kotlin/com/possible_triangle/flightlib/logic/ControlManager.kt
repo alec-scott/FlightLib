@@ -2,9 +2,11 @@ package com.possible_triangle.flightlib.logic
 
 import com.mojang.blaze3d.platform.InputConstants
 import com.possible_triangle.flightlib.FlightLibNetwork
+import com.possible_triangle.flightlib.api.Constants
 import com.possible_triangle.flightlib.api.FlightKey
 import com.possible_triangle.flightlib.logic.network.KeysSyncEvent
 import net.minecraft.client.KeyMapping
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.LivingEntity
 import java.util.*
@@ -30,6 +32,8 @@ object ControlManager {
 
     @JvmStatic
     fun registerKeybinds(registry: Consumer<KeyMapping>) {
+        // 26.1: key categories are registered objects; label key is "key.category.flightlib.jetpack"
+        val category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "jetpack"))
         FlightKey.entries.forEach { key ->
             key.binding =
                 if (key.register) {
@@ -38,7 +42,7 @@ object ControlManager {
                             "key.jetpack.${key.name.lowercase()}.description",
                             InputConstants.Type.KEYSYM,
                             key.defaultKey ?: -1,
-                            "key.categories.movement.jetpack",
+                            category,
                         ),
                     )
                 } else {

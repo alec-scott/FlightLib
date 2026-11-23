@@ -16,7 +16,7 @@ class FabricNetwork : INetwork {
         type: CustomPacketPayload.TypeAndCodec<FriendlyByteBuf, TMessage>,
         handler: (TMessage, ServerPlayer) -> Unit,
     ): ServerMessageBus<TMessage> {
-        PayloadTypeRegistry.playC2S().register(type.type(), type.codec())
+        PayloadTypeRegistry.serverboundPlay().register(type.type(), type.codec())
 
         ServerPlayNetworking.registerGlobalReceiver(type.type()) { message, context ->
             handler(message, context.player())
@@ -31,7 +31,7 @@ class FabricNetwork : INetwork {
         type: CustomPacketPayload.TypeAndCodec<FriendlyByteBuf, TMessage>,
         handler: (TMessage, Player) -> Unit,
     ): ClientMessageBus<TMessage> {
-        PayloadTypeRegistry.playS2C().register(type.type(), type.codec())
+        PayloadTypeRegistry.clientboundPlay().register(type.type(), type.codec())
 
         ClientPlayNetworking.registerGlobalReceiver(type.type()) { message, context ->
             handler(message, context.player())

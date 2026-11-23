@@ -1,6 +1,5 @@
 package com.possible_triangle.flightlib.fabric;
 
-import com.possible_triangle.flightlib.fabric.compat.TrinketsCompat;
 import com.possible_triangle.flightlib.init.CommonClass;
 import com.possible_triangle.flightlib.logic.ControlManager;
 import com.possible_triangle.flightlib.logic.JetpackLogic;
@@ -15,7 +14,7 @@ public class FabricEntrypoint implements ModInitializer {
         CommonClass.init();
 
         FabricSources.register();
-        TrinketsCompat.register();
+        // TrinketsCompat.register(); // 26.1 port: Trinkets has no 26.1.2 build yet; see PORTING-26.1.md
 
         ServerTickEvents.START_SERVER_TICK.register(server ->
                 server.getPlayerList().getPlayers().forEach(JetpackLogic.INSTANCE::onTick)
