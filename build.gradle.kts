@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     id("net.fabricmc.fabric-loom") version "1.17.20"
     kotlin("jvm") version "2.4.21"
+    `maven-publish`
 }
 
 val p = { key: String -> providers.gradleProperty(key).get() }
@@ -70,4 +71,13 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.jar {
     from("LICENSE.md") { rename { "LICENSE_flightlib.md" } }
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("mavenJava") {
+            artifactId = "flightlib-fabric"
+            from(components["java"])
+        }
+    }
 }
