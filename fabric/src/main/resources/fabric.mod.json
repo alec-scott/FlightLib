@@ -25,6 +25,9 @@
     "${mod_id}.mixins.json",
     "${mod_id}.fabric.mixins.json"
   ],
+  "suggests": {
+    "trinkets": "*"
+  },
   "depends": {
     "fabricloader": ">=0.18",
     "fabric-api": "*",

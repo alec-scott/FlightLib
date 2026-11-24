@@ -16,6 +16,7 @@ base { archivesName = "flightlib-fabric" }
 repositories {
     mavenCentral()
     maven("https://maven.fabricmc.net/")
+    maven("https://maven.nucleoid.xyz/releases") { content { includeGroup("eu.pb4") } }
 }
 
 // The upstream layout is api/, common/ and fabric/ (plus NeoForge-only modules that are not built here).
@@ -25,8 +26,6 @@ sourceSets.main {
     kotlin.setSrcDirs(modules.flatMap { listOf("$it/src/main/kotlin", "$it/src/main/java") })
     resources.setSrcDirs(modules.map { "$it/src/main/resources" })
     resources.exclude("pack.mcmeta")
-    // Trinkets has no 26.1.2 build yet; the compat is kept in source, ready for re-enabling.
-    kotlin.exclude("**/fabric/compat/TrinketsCompat.kt")
 }
 
 loom {
@@ -39,6 +38,8 @@ dependencies {
     implementation("net.fabricmc:fabric-loader:${p("fabric_loader_version")}")
     implementation("net.fabricmc.fabric-api:fabric-api:${p("fabric_api_version")}")
     implementation("net.fabricmc:fabric-language-kotlin:${p("fabric_kotlin_version")}")
+    // Optional: Trinkets Updated (26.1 continuation of Trinkets). Only used when installed.
+    compileOnly("eu.pb4:trinkets:${p("trinkets_version")}")
 }
 
 tasks.processResources {

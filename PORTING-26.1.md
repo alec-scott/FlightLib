@@ -22,9 +22,13 @@ Branch `26.1-fabric`, based on upstream `main/1.21.x` (4.0.36). Built for Create
   `serverboundPlay()`/`clientboundPlay()`; `Registry.getHolder(id)` -> `Registry.get(id)`.
 - Class tweaker header uses the `official` namespace (26.1 is unobfuscated).
 
+## Trinkets
+
+- `fabric/compat/TrinketsCompat.kt` rewritten for Trinkets Updated 4.0.1+26.1 (Patbox; API package `eu.pb4.trinkets`,
+  mod id `trinkets_updated`, provides `trinkets`), the 26.1 continuation of Trinkets (maven.nucleoid.xyz, compileOnly,
+  optional). Equipped stacks in non-cosmetic slots are flight sources (`TrinketsSource`). (2026-11-24; an earlier note
+  here said Trinkets had no 26.1 build: only the original `trinkets` Modrinth project lacks one.)
+
 ## Not available (verified blockers)
 
-- **Trinkets compat** (`fabric/compat/TrinketsCompat.kt`): Trinkets (and Accessories) have no 26.1.2 Fabric build on
-  Modrinth (checked 2026-11-24). The file is kept but excluded from compilation, and its registration call is
-  commented out. Re-enable both when Trinkets is updated.
 - The `porting_lib:swim_speed` attribute lookup is kept as upstream; it just finds nothing if no mod registers it.
