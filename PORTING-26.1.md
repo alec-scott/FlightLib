@@ -23,6 +23,9 @@ Branch `26.1-fabric`, based on upstream `main/1.21.x` (4.0.36). Built for Create
 - Class tweaker header uses the `official` namespace (26.1 is unobfuscated).
 - `PlayerMixin.flightlib$get` uses `getAttachedOrCreate`: `getAttached` returns null for a player with no saved
   settings, which threw in `ControlManager.load` and kicked the player on join ("Invalid player data", 2026-11-26).
+- `FabricSources` caster: the 1.21 providers (equipment, Trinkets) pass `ItemStack`s, but the 1.20 Fabric caster only
+  accepted an `IJetpack` value (the item), so Fabric never found a jetpack and G/H did nothing. It now uses
+  `stack.item as? IJetpack` (2026-11-26).
 
 ## Trinkets
 
