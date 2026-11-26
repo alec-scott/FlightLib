@@ -26,6 +26,9 @@ Branch `26.1-fabric`, based on upstream `main/1.21.x` (4.0.36). Built for Create
 - `FabricSources` caster: the 1.21 providers (equipment, Trinkets) pass `ItemStack`s, but the 1.20 Fabric caster only
   accepted an `IJetpack` value (the item), so Fabric never found a jetpack and G/H did nothing. It now uses
   `stack.item as? IJetpack` (2026-11-26).
+- Swim boost: the Fabric swim speed attribute was Porting Lib's `porting_lib:swim_speed`, which 26.1 doesn't have, so the
+  boost silently did nothing. `LivingEntityMixin` scales the swim input in `travelInWater` by `1 + swimModifier` while
+  the active jetpack is boosting underwater (checked in game: sprint-swim 8+ blocks vs 5 in 1.5 s, 2026-11-26).
 
 ## Trinkets
 
