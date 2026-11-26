@@ -19,7 +19,8 @@ public class PlayerMixin implements ISettingsStorage {
     @Override
     public Map<FlightKey, Boolean> flightlib$get() {
         var self = (Player) (Object) this;
-        return self.getAttached(FabricDataAttachments.SETTINGS_ATTACHMENT);
+        // 26.1 port: getAttached returns null for players without saved settings (crashed the join); create the default
+        return self.getAttachedOrCreate(FabricDataAttachments.SETTINGS_ATTACHMENT);
     }
 
 }

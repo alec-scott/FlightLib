@@ -21,6 +21,8 @@ Branch `26.1-fabric`, based on upstream `main/1.21.x` (4.0.36). Built for Create
 - `ItemCooldowns.isOnCooldown` takes an `ItemStack`; `fallDistance` is a double; Fabric payload registries are
   `serverboundPlay()`/`clientboundPlay()`; `Registry.getHolder(id)` -> `Registry.get(id)`.
 - Class tweaker header uses the `official` namespace (26.1 is unobfuscated).
+- `PlayerMixin.flightlib$get` uses `getAttachedOrCreate`: `getAttached` returns null for a player with no saved
+  settings, which threw in `ControlManager.load` and kicked the player on join ("Invalid player data", 2026-11-26).
 
 ## Trinkets
 
